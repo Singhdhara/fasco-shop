@@ -65,26 +65,27 @@ fit(); addEventListener('resize', fit);
 
 /* ---------- deals carousel (GSAP) ---------- */
 let busy = false;
+const sz = () => { const f = track.firstElementChild, n = track.children[1]; return { bw: f.offsetWidth, bh: f.offsetHeight, sw: n.offsetWidth, sh: n.offsetHeight }; };
 $('#dnext').onclick = () => {
   if (busy) return; busy = true;
-  const [a, b] = track.children;
+  const [a, b] = track.children; const S = sz();
   gsap.timeline({ defaults: { duration: .6, ease: 'power3.inOut' }, onComplete: () => { track.append(a); gsap.set([a, b], { clearProps: 'all' }); di = (di + 1) % deal.length; setDot(); busy = false; } })
-    .to(a, { width: 0, marginRight: -24, opacity: 0 }).to(b, { width: 404, height: 582 }, 0);
+    .to(a, { width: 0, marginRight: -24, opacity: 0 }).to(b, { width: S.bw, height: S.bh }, 0);
 };
 $('#dprev').onclick = () => {
   if (busy) return; busy = true;
-  const last = track.lastElementChild, first = track.firstElementChild;
-  gsap.set(first, { width: 404, height: 582 }); gsap.set(last, { width: 0, marginRight: -24, opacity: 0 }); track.prepend(last);
+  const last = track.lastElementChild, first = track.firstElementChild; const S = sz();
+  gsap.set(first, { width: S.bw, height: S.bh }); gsap.set(last, { width: 0, marginRight: -24, opacity: 0 }); track.prepend(last);
   gsap.timeline({ defaults: { duration: .6, ease: 'power3.inOut' }, onComplete: () => { gsap.set([last, first], { clearProps: 'all' }); di = (di + deal.length - 1) % deal.length; setDot(); busy = false; } })
-    .to(last, { width: 404, height: 582, marginRight: 0, opacity: 1 }).to(first, { width: 372, height: 486 }, 0);
+    .to(last, { width: S.bw, height: S.bh, marginRight: 0, opacity: 1 }).to(first, { width: S.sw, height: S.sh }, 0);
 };
 
 /* ---------- testimonials carousel (GSAP) ---------- */
 const cards = [...document.querySelectorAll('.tc')];
-const slots = [{ x: -397, scale: .748, zIndex: 1 }, { x: 0, scale: 1, zIndex: 3 }, { x: 396, scale: .748, zIndex: 1 }];
+const getSlots = () => innerWidth < 900 ? [{ x: -innerWidth, scale: 1, zIndex: 1, opacity: 0 }, { x: 0, scale: 1, zIndex: 3, opacity: 1 }, { x: innerWidth, scale: 1, zIndex: 1, opacity: 0 }] : [{ x: -397, scale: .748, zIndex: 1, opacity: 1 }, { x: 0, scale: 1, zIndex: 3, opacity: 1 }, { x: 396, scale: .748, zIndex: 1, opacity: 1 }];
 let off = 0;
-const place = (animate = true) => cards.forEach((c, i) => gsap[animate ? 'to' : 'set'](c, { ...slots[(i + off) % 3], duration: .7, ease: 'power3.inOut' }));
-place(false);
+const place = (animate = true) => { const sl = getSlots(); cards.forEach((c, i) => gsap[animate ? 'to' : 'set'](c, { ...sl[(i + off) % 3], duration: .7, ease: 'power3.inOut' })); };
+place(false); addEventListener('resize', () => place(false));
 $('#tnext').onclick = () => { off = (off + 1) % 3; place(); };
 $('#tprev').onclick = () => { off = (off + 2) % 3; place(); };
 
@@ -134,3 +135,7 @@ if (window.particlesJS) { particlesJS('p1', pcfg()); particlesJS('p2', pcfg()); 
     r.render(scene, cam);
   })();
 })();
+
+/* ---------- mobile menu ---------- */
+$('.burger').onclick = () => $('.links').classList.toggle('open');
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => $('.links').classList.remove('open')));
