@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FASCO – Shop Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;900&family=Poppins:wght@400;500&family=Volkhov&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header class="wrap shophead">
+  <nav class="nav">
+    <a class="logo" href="index.html">FASCO</a>
+    <button class="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+    <div class="links"><a href="index.html">Home</a><a class="act" href="shop.html">Shop</a><a href="index.html#new">Products</a><a href="index.html#spot">Pages <img class="chev" src="assets/chevron.svg" alt=""></a></div>
+    <div class="tools"><img src="assets/s-search.svg" alt="Search"><img src="assets/s-user.svg" alt="Account"><img src="assets/s-heart.svg" alt="Wishlist"><img src="assets/s-bag.svg" alt="Cart"></div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1 class="ptitle">Fashion</h1>
+  <div class="bc"><a href="index.html">Home</a><img src="assets/s-bc.svg" width="9" height="9" alt=""><span>Fashion</span></div>
+  <div class="shop">
+    <aside class="fside" id="side"></aside>
+    <section>
+      <div class="bar">
+        <label><select id="sort"><option value="best">Best selling</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A–Z</option></select></label>
+        <div class="vs" id="vs"></div>
+      </div>
+      <div class="pgrid" id="pg"></div>
+      <p class="none" id="none" hidden>No products in this price range.</p>
+    </section>
+  </div>
+  <div class="pag" id="pag"><button class="on">1</button><button>2</button><button>3</button><button>»</button></div>
+</main>
+
+<section class="spot" id="spot"><div class="stage" id="stage">
+  <img class="bgl" src="assets/bg1.svg" alt=""><div class="c ph"><img data-c="126.66,0,-7.54,100" src="assets/image12.png" alt=""></div>
+  <img class="bgr" src="assets/bg.svg" alt=""><i class="diag"></i>
+  <div class="info">
+    <span class="gray">Women Collection</span><h2>Peaky Blinders</h2>
+    <u>DESCRIPTION</u><p class="gray">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Scelerisque duis ultrices sollicitudin aliquam sem. Scelerisque duis ultrices sollicitudin. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Scelerisque duis.</p>
+    <div class="size"><span class="gray">Size:</span><b>M</b></div>
+    <div class="price">$100.<small>00</small></div>
+    <a class="btn" href="#">Buy Now</a>
+  </div>
+</div></section>
+
+<section class="feat"><div class="wrap">
+  <div><img src="assets/icon.svg" alt=""><span><b>High Quality</b>crafted from top materials</span></div>
+  <div><img src="assets/icon1.svg" alt=""><span><b>Warrany Protection</b>Over 2 years</span></div>
+  <div><img src="assets/vector.svg" alt=""><span><b>Free Shipping</b>Order over 150 $</span></div>
+  <div><img src="assets/icon3.svg" alt=""><span><b>24 / 7 Support</b>Dedicated support</span></div>
+</div></section>
+
+<section class="insta"><h2>Follow Us On Instagram</h2>
+  <p class="sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Scelerisque duis ultrices sollicitudin aliquam sem. Scelerisque duis ultrices sollicitudin</p>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section class="sub-sec"><div class="wrap">
+  <div class="side-img l"><div class="c" style="transform:scaleX(-1)"><img data-c="106.21,-107.04,-6.21,223.46" src="assets/image2.png" alt=""></div></div>
+  <div class="mid">
+    <h2>Subscribe To Our Newsletter</h2>
+    <p class="sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Scelerisque duis ultrices sollicitudin aliquam sem. Scelerisque duis ultrices sollicitudin</p>
+    <input type="email" placeholder="michael@ymail.com" aria-label="Email">
+    <a class="btn" href="#">Subscribe Now</a>
+  </div>
+  <div class="side-img r"><div class="c"><img data-c="107.64,-133.49,-6.51,239.23" src="assets/image3.png" alt=""></div></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="frow"><a class="logo" href="index.html">FASCO</a><div class="flinks"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="index.html#new">Products</a><a href="#">Pages</a></div></div>
+  <p>Copyright © 2022 FASCO . All Rights Reseved.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>
