@@ -102,7 +102,6 @@ if (!reduce) {
   gsap.to('.cut', { y: -10, repeat: -1, yoyo: true, duration: 3, ease: 'sine.inOut', delay: 2 });
   gsap.utils.toArray('.gal .c').forEach((el, i) => gsap.fromTo(el.firstElementChild, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el, scrub: true } }));
   gsap.from('.card', { y: 60, opacity: 0, stagger: .1, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '#grid', start: 'top 80%', once: true } });
-  gsap.from('.pt', { scale: 0, stagger: .12, duration: .5, ease: 'back.out(2)', scrollTrigger: { trigger: '.spot', start: 'top 70%', once: true } });
   document.querySelectorAll('.btn').forEach(b => {
     const x = gsap.quickTo(b, 'x', { duration: .4 }), y = gsap.quickTo(b, 'y', { duration: .4 });
     b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .25); y((e.clientY - r.top - r.height / 2) * .25); });
@@ -139,3 +138,12 @@ if (window.particlesJS) { particlesJS('p1', pcfg()); particlesJS('p2', pcfg()); 
 /* ---------- mobile menu ---------- */
 $('.burger').onclick = () => $('.links').classList.toggle('open');
 document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => $('.links').classList.remove('open')));
+
+/* ---------- spotlight hotspots: pop in when the section is visible ---------- */
+const spotEl = $('.spot');
+document.querySelectorAll('.pt').forEach((p, i) => p.style.transitionDelay = i * .12 + 's');
+new IntersectionObserver((e, o) => {
+  if (!e[0].isIntersecting) return;
+  spotEl.classList.add('in'); o.disconnect();
+  setTimeout(() => document.querySelectorAll('.pt').forEach(p => p.style.transitionDelay = ''), 1200);
+}, { threshold: .1 }).observe(spotEl);
