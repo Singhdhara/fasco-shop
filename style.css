@@ -172,3 +172,5 @@ footer{border-top:1px solid #e5e5e5;padding:30px 0}
  .frow{flex-direction:column;gap:20px}.flinks{flex-wrap:wrap;justify-content:center;gap:12px 24px}
  .info h2{font-size:32px}.testi h2{padding:0 4vw}
 }
+.pt{transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s}
+.spot:not(.in) .pt{transform:scale(0)}
