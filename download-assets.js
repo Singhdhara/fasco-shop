@@ -1,0 +1,30 @@
+// Run once from this folder:  node download-assets.js   (Node 18+)
+// The Figma asset links are temporary (refreshed Dec 10, 2026, valid about 7 days). Run this soon.
+const fs = require('fs'), path = require('path');
+const BASE = 'https://www.figma.com/api/mcp/asset/5075dc1b-41e2-4a7d-8e2e-e8b556f59fe5/';
+const files = {
+  'image2.png': '1e5d7bdcdf1c4e94.png', 'image3.png': 'a6027ece27fdd900.png', 'image.png': 'd628371cb339251f.png',
+  'image1.png': 'aa9a4594ac74dbdf.png', 'image4.png': '256a16a76ee60c06.png', 'image5.png': '07f0f4bdd4cffaf3.png',
+  'image6.png': 'a831a7acf0014c99.png', 'image7.png': 'ce8445e38d4363da.png', 'image8.png': '3397275f793bd096.png',
+  'image9.png': '8895d7c32bd5c39d.png', 'image10.png': '11b9c8be3df8d893.png', 'image11.png': '43cc6f15ca3fa100.png',
+  'image12.png': '17e61034902383ea.png', 'images.png': 'c2b1cd62abc00226.png', 'images1.png': '318618534ef281f2.png',
+  'images2.png': '6a233caa726402ff.png', 'images3.png': 'ac6e3e58f9a48a3f.png', 'images4.png': '6108687a35ccde94.png',
+  'images5.png': 'd907eee765c10b88.png', 'image13.png': 'd5ce73a047ebb9b7.png', 'image14.png': '3bc4ddac9ae30ea7.png',
+  'image15.png': '5bf89eacf91438f3.png', 'logo.png': '7442233a39e7798d.png', 'logo1.png': '923d142dc0b7db78.png',
+  'logo2.png': 'dc6bc10aac1e35af.png', 'logo3.png': '198d66e649e919ac.png', 'logo4.png': '77dc81749ca06bf8.png',
+  'image16.png': '1c0805ffc60b5e5a.png', 'color.png': '705d7d9930f7093a.png', 'image17.png': '4c98eba0790db8a9.png',
+  'image19.png': '469df9e69edb7231.png',
+  'stars2.svg': '764c9d9872d07ae0.svg', 'arrow.svg': '149331a688a442d6.svg', 'arrow1.svg': '376ccc5e41b1fe82.svg',
+  'icon.svg': '55148b091630ee0a.svg', 'icon1.svg': '94d46ea2c5000d8d.svg', 'vector.svg': '124fd5bee18664ed.svg',
+  'icon3.svg': '9f9cc6885cae41b7.svg', 'bg.svg': '398c0f413318e258.svg', 'bg1.svg': 'c1e4bd04df8a22cd.svg',
+  'point.svg': '27eb9ca516319431.svg', 'point1.svg': '3443c003fa278e1a.svg', 'scroll.svg': 'a2bcbad02e8ac8fd.svg'
+};
+(async () => {
+  fs.mkdirSync('assets', { recursive: true });
+  for (const [name, remote] of Object.entries(files)) {
+    const res = await fetch(BASE + remote);
+    if (!res.ok) { console.log('FAILED', name, res.status); continue; }
+    fs.writeFileSync(path.join('assets', name), Buffer.from(await res.arrayBuffer()));
+    console.log('ok', name);
+  }
+})();
