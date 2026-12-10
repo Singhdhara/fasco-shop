@@ -1,4 +1,4 @@
-@font-face{font-family:'Digital Numbers';src:url(fonts/DigitalNumbers-Regular.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Digital Numbers';src:url(DigitalNumbers-Regular.ttf) format('truetype');font-display:swap}
 :root{--t:#484848;--g:#8a8a8a;--bg:#fafafa;--sh:0 20px 35px #00000026;--wl:calc((100vw - min(1281px,92vw))/2)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
