@@ -1,3 +1,4 @@
+@font-face{font-family:'Digital Numbers';src:url(fonts/DigitalNumbers-Regular.ttf) format('truetype');font-display:swap}
 :root{--t:#484848;--g:#8a8a8a;--bg:#fafafa;--sh:0 20px 35px #00000026;--wl:calc((100vw - min(1281px,92vw))/2)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -46,7 +47,7 @@ h2{font:400 46px/1.3 Volkhov,serif;text-align:center}
 .dl{width:444px;flex:none}.dl h2,.dl .sub{text-align:left;margin-left:0}.dl .sub{margin:12px 0 48px}
 .dl h3{font:500 28px/1.4 Poppins;margin:48px 0 18px}
 .timer{display:flex;gap:30px}.timer div{text-align:center;font-size:24px;line-height:1.2}
-.timer i{display:grid;place-items:center;width:76px;height:76px;background:#fff;border-radius:10px;box-shadow:0 4px 14px 1px #00000029;font:500 28px Orbitron,monospace;font-style:normal;margin-bottom:15px}
+.timer i{display:grid;place-items:center;width:76px;height:76px;background:#fff;border-radius:10px;box-shadow:0 4px 14px 1px #00000029;font:400 32px 'Digital Numbers',Orbitron,monospace;font-style:normal;margin-bottom:15px}
 .dr{position:relative;flex:1;margin-left:106px}
 .view{margin-left:136px;width:calc(100vw - var(--wl) - 566px);overflow:hidden}
 .track{display:flex;gap:24px;align-items:flex-start}
