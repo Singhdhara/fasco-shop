@@ -1,7 +1,7 @@
 // Run once from this folder:  node download-assets.js   (Node 18+)
 // The Figma asset links are temporary (refreshed Dec 10, 2026, valid about 7 days). Run this soon.
 const fs = require('fs'), path = require('path');
-const BASE = 'https://www.figma.com/api/mcp/asset/5075dc1b-41e2-4a7d-8e2e-e8b556f59fe5/';
+const BASE = 'https://www.figma.com/api/mcp/asset/75e9bea1-d1d9-4777-9930-9bc37001779b/';
 const files = {
   'image2.png': '1e5d7bdcdf1c4e94.png', 'image3.png': 'a6027ece27fdd900.png', 'image.png': 'd628371cb339251f.png',
   'image1.png': 'aa9a4594ac74dbdf.png', 'image4.png': '256a16a76ee60c06.png', 'image5.png': '07f0f4bdd4cffaf3.png',
@@ -17,14 +17,26 @@ const files = {
   'stars2.svg': '764c9d9872d07ae0.svg', 'arrow.svg': '149331a688a442d6.svg', 'arrow1.svg': '376ccc5e41b1fe82.svg',
   'icon.svg': '55148b091630ee0a.svg', 'icon1.svg': '94d46ea2c5000d8d.svg', 'vector.svg': '124fd5bee18664ed.svg',
   'icon3.svg': '9f9cc6885cae41b7.svg', 'bg.svg': '398c0f413318e258.svg', 'bg1.svg': 'c1e4bd04df8a22cd.svg',
-  'point.svg': '27eb9ca516319431.svg', 'point1.svg': '3443c003fa278e1a.svg', 'scroll.svg': 'a2bcbad02e8ac8fd.svg'
+  'point.svg': '27eb9ca516319431.svg', 'point1.svg': '3443c003fa278e1a.svg', 'scroll.svg': 'a2bcbad02e8ac8fd.svg',
+  'shop1.png': 'd5dd9ea71b790807.png', 'shop2.png': 'a549706aebfd696c.png', 'shop3.png': '4100590a7290007b.png',
+  'shop4.png': 'bf0166b1264a8a0e.png', 'shop5.png': '3c5ac5d9d6432ac1.png', 'shop6.png': 'f30cdfeba3724232.png',
+  'shop7.png': '45439cb7e3f2f76c.png', 'shop8.png': '1059d3a60f3ca331.png', 'shop9.png': 'f6f13f7c74f3cc91.png',
+  'swatch.png': 'a88e8385339cd1ca.png', 'chevron.svg': '30a6638d34e70d89.svg', 's-search.svg': '2030ea0c77c09e55.svg',
+  's-user.svg': 'e04268dcbb342217.svg', 's-heart.svg': '59b2af8ac33d40fc.svg', 's-bag.svg': '9990c1559750d983.svg',
+  's-bc.svg': '60c181d89fd6fdb1.svg', 'v1.svg': 'e2ade18c6423809e.svg', 'v2.svg': '6e4d5a6c28a8d0f6.svg',
+  'v3.svg': 'fddfe10a3bfe861c.svg', 'v4.svg': '09d5f3b5c11ef756.svg', 'v5.svg': '27e8fe453f6b9803.svg'
 };
 (async () => {
   fs.mkdirSync('assets', { recursive: true });
+  let failed = 0;
   for (const [name, remote] of Object.entries(files)) {
-    const res = await fetch(BASE + remote);
-    if (!res.ok) { console.log('FAILED', name, res.status); continue; }
-    fs.writeFileSync(path.join('assets', name), Buffer.from(await res.arrayBuffer()));
-    console.log('ok', name);
+    if (fs.existsSync(path.join('assets', name))) { console.log('skip', name); continue; }
+    try {
+      const res = await fetch(BASE + remote, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      fs.writeFileSync(path.join('assets', name), Buffer.from(await res.arrayBuffer()));
+      console.log('ok', name);
+    } catch (e) { failed++; console.log('FAILED', name, e.message); }
   }
+  if (failed) { console.log(failed + ' image(s) failed. The Figma links may have expired.'); process.exit(1); }
 })();
