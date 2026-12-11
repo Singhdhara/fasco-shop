@@ -18,8 +18,8 @@ const P = [
   ['Dotted Black Dress', 20, 0, 'shop9.png', '107.75,-78.04,-7.75,215.19', ['#063e66', '#000', '#b1c5d4']]
 ];
 const $p = n => '$' + n.toFixed(2);
-const card = p => `<article class="pc"><div class="c pimg">${pic(p[3], p[4])}${p[6] ? '<span class="sold">Sold<br>Out</span>' : ''}</div>
-  <h3>${p[0]}</h3><div class="pp">${p[2] ? `<b>${$p(p[1])}</b><s>${$p(p[2])}</s>` : $p(p[1])}</div>
+const card = p => `<article class="pc"><a class="c pimg" href="product.html" aria-label="${p[0]}">${pic(p[3], p[4])}${p[6] ? '<span class="sold">Sold<br>Out</span>' : ''}</a>
+  <h3><a href="product.html">${p[0]}</a></h3><div class="pp">${p[2] ? `<b>${$p(p[1])}</b><s>${$p(p[2])}</s>` : $p(p[1])}</div>
   <div class="sws">${p[5].map((c, i) => `<i class="sw${i ? '' : ' on'}" style="background:${c === 'img' ? `url(${A('swatch.png')})` : c}"></i>`).join('')}</div></article>`;
 
 let cols = 3, sort = 'best', range = null;
