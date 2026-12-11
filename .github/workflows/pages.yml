@@ -23,7 +23,7 @@ jobs:
           node-version: 20
       - name: Download Figma images (first run only)
         run: |
-          if [ ! -f assets/color.png ]; then
+          if [ ! -f assets/shop1.png ]; then
             node download-assets.js
             git config user.name "github-actions"
             git config user.email "actions@github.com"
