@@ -1,7 +1,7 @@
 // Run once from this folder:  node download-assets.js   (Node 18+)
 // The Figma asset links are temporary (refreshed Dec 10, 2026, valid about 7 days). Run this soon.
 const fs = require('fs'), path = require('path');
-const BASE = 'https://www.figma.com/api/mcp/asset/75e9bea1-d1d9-4777-9930-9bc37001779b/';
+const BASE = 'https://www.figma.com/api/mcp/asset/d67c001e-2491-4535-9038-d7566e8375d7/';
 const files = {
   'image2.png': '1e5d7bdcdf1c4e94.png', 'image3.png': 'a6027ece27fdd900.png', 'image.png': 'd628371cb339251f.png',
   'image1.png': 'aa9a4594ac74dbdf.png', 'image4.png': '256a16a76ee60c06.png', 'image5.png': '07f0f4bdd4cffaf3.png',
@@ -24,7 +24,13 @@ const files = {
   'swatch.png': 'a88e8385339cd1ca.png', 'chevron.svg': '30a6638d34e70d89.svg', 's-search.svg': '2030ea0c77c09e55.svg',
   's-user.svg': 'e04268dcbb342217.svg', 's-heart.svg': '59b2af8ac33d40fc.svg', 's-bag.svg': '9990c1559750d983.svg',
   's-bc.svg': '60c181d89fd6fdb1.svg', 'v1.svg': 'e2ade18c6423809e.svg', 'v2.svg': '6e4d5a6c28a8d0f6.svg',
-  'v3.svg': 'fddfe10a3bfe861c.svg', 'v4.svg': '09d5f3b5c11ef756.svg', 'v5.svg': '27e8fe453f6b9803.svg'
+  'v3.svg': 'fddfe10a3bfe861c.svg', 'v4.svg': '09d5f3b5c11ef756.svg', 'v5.svg': '27e8fe453f6b9803.svg',
+  'pd1.png': '22c93165b7a58aec.png', 'pd3.png': 'bae7ad00ae9ea770.png', 'pd4.png': 'b987dc788bcfb075.png',
+  'pd5.png': 'db66881887858140.png', 'pd6.png': '6ec7ffb18147e35c.png', 'pd7.png': '7faaeaae58b457c2.png', 'pay.png': 'c76c668ad1395df7.png',
+  'p-heart.svg': 'ff103b0b292a2b23.svg', 'star.svg': '73afede82fb00152.svg', 'star0.svg': '51b233c3267b52a5.svg',
+  'p-eye.svg': 'dc9787985fa5ac36.svg', 'p-minus.svg': '45781b0d2b390293.svg', 'p-plus.svg': 'b78fae4f66b0771e.svg',
+  'p-cmp.svg': '9c9d5f49a919ce6d.svg', 'p-ask.svg': '5da8423263879f4c.svg', 'p-share.svg': 'c49e0b43759da0e4.svg',
+  'p-del.svg': 'dddbf426e8821a06.svg', 'p-ret.svg': '9bbf13b1a60cc24e.svg', 'cancel.svg': 'ccaea27d639afaee.svg'
 };
 (async () => {
   fs.mkdirSync('assets', { recursive: true });
