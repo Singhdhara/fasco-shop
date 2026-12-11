@@ -1,0 +1,20 @@
+.mc-ov{position:fixed;inset:0;background:#78787869;opacity:0;pointer-events:none;transition:opacity .35s;z-index:998}
+.mc-ov.open{opacity:1;pointer-events:auto}
+.mc{position:fixed;top:0;right:0;height:100%;width:min(741px,100vw);background:#fff;z-index:999;transform:translateX(100%);transition:transform .45s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:0 45px;font-family:Poppins,sans-serif;color:#000}
+.mc.open{transform:none}
+.mc-h{display:flex;justify-content:space-between;align-items:flex-start;padding-top:28px}
+.mc-h h2{font:400 42px/1.2 Volkhov,serif;text-align:left}.mc-h button img{width:24px;height:24px}
+.mc-ship{font-size:26px;color:#8a8a8a;margin:6px 0 40px;line-height:1.3}.mc-ship b{color:#000}
+.mc-items{flex:1;overflow:auto;border-bottom:1px solid #d9d9d9;padding-bottom:20px}
+.mc-it{display:flex;gap:22px;margin-bottom:26px;position:relative}
+.mc-img{width:168px;height:225px;flex:none;background:#e0e0e0}.mc-it h3{font:400 22px/1.6 Volkhov,serif}
+.mc-it p{font-size:22px;line-height:1.5;color:#000}.mc-it .g{color:#8a8a8a}
+.mc-q{display:inline-flex;align-items:center;background:#f1f1f1;border-radius:5px;height:59px;margin-top:12px}
+.mc-q button{width:56px;font:500 32px Poppins;color:#171717}.mc-q span{width:58px;text-align:center;font-size:30px;color:#8a8a8a}
+.mc-x{position:absolute;right:0;top:0;font-size:28px;color:#8a8a8a}
+.mc-empty{color:#8a8a8a;font-size:20px;padding:30px 0}
+.mc-wrap{display:flex;align-items:center;gap:16px;font-size:20px;color:#8a8a8a;padding:26px 0;border-bottom:1px solid #d9d9d9;cursor:pointer}
+.mc-wrap b{color:#000;font-weight:400}.mc-wrap input{width:32px;height:32px;accent-color:#000;cursor:pointer}
+.mc-sub{display:flex;justify-content:space-between;font:400 22px Volkhov,serif;padding:24px 0 20px}
+.mc .btn{width:100%;height:66px;margin:0}.mc-vc{text-align:center;font:400 22px/32px Volkhov,serif;text-decoration:underline;margin:16px 0 22px;cursor:pointer}
+@media(max-width:640px){.mc{padding:0 20px}.mc-h h2{font-size:30px}.mc-ship{font-size:18px}.mc-img{width:110px;height:148px}.mc-it h3,.mc-it p{font-size:17px}.mc-q{height:44px}.mc-q button{width:42px;font-size:24px}.mc-q span{font-size:20px;width:40px}}

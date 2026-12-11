@@ -1,0 +1,29 @@
+.pd{display:grid;grid-template-columns:615px 1fr;gap:0 50px;margin-top:40px;padding-bottom:100px}
+.pd-g{display:flex;gap:20px;padding-left:19px}.pd-th{display:flex;flex-direction:column;gap:10px;width:72px;flex:none;max-height:654px;overflow:auto;scrollbar-width:none}
+.pd-th button{border:1px solid #fff;padding:6px;transition:border-color .25s}.pd-th button.on{border-color:#000}.pd-th .c{width:58px;height:77px}
+.pd-main{width:491px;height:654px;background:#e0e0e0;flex:none}
+.pd-i{max-width:585px;color:#000}.br{font:400 14px/20px Volkhov,serif;color:#666;text-transform:uppercase;display:block}
+.pd-t{display:flex;justify-content:space-between;align-items:flex-start}.pd-t h1{font:400 30px/42px Volkhov,serif}
+.heart{width:45px;height:45px;border:1px solid #eee;border-radius:50%;display:grid;place-items:center;transition:.25s}.heart.on{background:#000}.heart.on img{filter:invert(1)}
+.rt{font:15px/22px Jost,sans-serif;display:flex;align-items:center;gap:6px;margin-top:4px}.rt span{display:flex}.rt img{width:15px;height:15px}
+.pr2{display:flex;align-items:center;gap:8px;margin-top:20px}.pr2 b{font:400 24px/32px Volkhov,serif}.pr2 s{font:16px Jost,sans-serif;color:#666}
+.pr2 em{font:500 11px/16px Jost,sans-serif;font-style:normal;text-transform:uppercase;background:#da3f3f;color:#fff;border-radius:11px;padding:3px 10px}
+.vw{display:flex;align-items:center;gap:10px;color:#8a8a8a;margin-top:26px}.vw img{width:20px}
+.hurry{display:flex;justify-content:space-between;align-items:center;background:#fdefee;border:1px solid #f8cccc;border-radius:4px;height:54px;padding:0 20px 0 13px;margin-top:26px;color:#ff706b}
+.hurry span{font:400 18px/28px Volkhov,serif}.hurry div{font:600 20px Jost,sans-serif;display:flex;gap:10px}.hurry i{font-style:normal;min-width:30px;text-align:center}
+.stock{font:16px/24px Jost,sans-serif;color:#666;margin-top:26px}.stock b{color:#000}
+.bar2{height:5px;background:#dedede;border-radius:2px;margin-top:12px}.bar2 i{display:block;width:5%;height:100%;background:#ef2d2d;border-radius:2px}
+.opt{margin-top:28px}.opt h4{font:400 16px/24px Volkhov,serif;margin-bottom:12px}.opt h4 b{font-weight:700}
+.sizes{display:flex;gap:10px}.sizes button{min-width:45px;height:47px;padding:0 14px;border:1px solid #eee;border-radius:5px;font:18px Poppins,sans-serif;transition:.25s}
+.sizes button.on{background:#000;color:#fff;border-color:#000}.sizes button:not(.on):hover{border-color:#000}
+.cols{display:flex;gap:10px}.cols i{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px #0000001a;cursor:pointer;transition:.2s}.cols i.on{box-shadow:0 0 0 1px #000,inset 0 0 0 4px #fff}
+.buy{display:flex;gap:30px;align-items:center}.qty{display:flex;align-items:center;border:1px solid #eee;border-radius:4px;height:46px;flex:none}
+.qty button{width:43px;height:46px;display:grid;place-items:center}.qty span{width:40px;text-align:center;font:16px Jost,sans-serif}.qty img{width:12px}
+.atc{flex:1;height:46px;border:1px solid #000;border-radius:5px;font:400 16px Volkhov,serif;transition:.3s}.atc:hover{background:#000;color:#fff}
+.tl{display:flex;gap:30px;border-bottom:1px solid #eee;padding:30px 0 12px;margin-top:20px}.tl a{display:flex;align-items:center;gap:10px;font:16px Jost,sans-serif}.tl img{width:20px}
+.inf{display:flex;align-items:center;gap:7px;font:16px/24px Jost,sans-serif;margin-top:14px}.inf img{width:20px}.inf b{font:700 16px Volkhov,serif}.inf:first-of-type{margin-top:26px}
+.pay{background:#f8f8f8;border-radius:5px;padding:20px 0 24px;text-align:center;margin-top:26px}.pay p{font:16px Volkhov,serif;margin-top:22px}.pay .c{position:relative}
+.spot{margin-top:60px}.deal{margin-top:0}
+@media(max-width:1100px){.pd{grid-template-columns:1fr;gap:40px}.pd-g{padding-left:0;justify-content:center}.pd-main{width:min(491px,70vw);height:auto;aspect-ratio:491/654}.pd-th{max-height:500px}}
+@media(max-width:640px){.pd-g{flex-direction:column-reverse;align-items:center}.pd-th{flex-direction:row;max-height:none;width:100%;overflow:auto}.pd-main{width:100%}
+ .hurry{flex-direction:column;height:auto;padding:10px;gap:4px}.buy{flex-direction:column;align-items:stretch;gap:14px}.tl{flex-wrap:wrap;gap:14px 24px}.sizes{flex-wrap:wrap}}
