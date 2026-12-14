@@ -39,3 +39,4 @@ body{font-family:Poppins,sans-serif}
 }
 @media(max-width:640px){.tools img:nth-child(-n+2){display:none}.ptitle{font-size:34px}.pc h3{font-size:14px}}
 @media(max-width:1100px){.shophead .burger{order:3}.shophead .tools{order:2}}
+.tools a{display:flex}
