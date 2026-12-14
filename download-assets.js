@@ -2,7 +2,8 @@
 // The Figma asset links are temporary (refreshed Dec 10, 2026, valid about 7 days). Run this soon.
 const fs = require('fs'), path = require('path');
 const BASES = [
-  '9cb25dca-a54b-4cda-9136-af72b0aea73b', '783102fd-b14d-4ce3-820f-25c1c459a3d8', 'bf77bcac-e13d-499d-a5cd-d9f1d89878a4',
+  'bd0a332a-8801-46cf-b5c0-1275c79f9619', 'a418302d-3a48-483c-9ad6-277cdd10ad25', 'df0e581d-4364-4785-b53c-17b85312bc84',
+  '5d99d715-dfe7-488b-8758-be275c435882', 'fa0e66ac-8d13-4bc0-a8c2-d8a1d98e4ce9', '9cb25dca-a54b-4cda-9136-af72b0aea73b', '783102fd-b14d-4ce3-820f-25c1c459a3d8', 'bf77bcac-e13d-499d-a5cd-d9f1d89878a4',
   'd67c001e-2491-4535-9038-d7566e8375d7', '75e9bea1-d1d9-4777-9930-9bc37001779b', '98209035-c490-4850-98f2-47e9149c55b6',
   '5075dc1b-41e2-4a7d-8e2e-e8b556f59fe5'
 ].map(x => 'https://www.figma.com/api/mcp/asset/' + x + '/');
@@ -34,7 +35,7 @@ const files = {
   'p-heart.svg': 'ff103b0b292a2b23.svg', 'star.svg': '73afede82fb00152.svg', 'star0.svg': '51b233c3267b52a5.svg',
   'p-eye.svg': 'dc9787985fa5ac36.svg', 'p-minus.svg': '45781b0d2b390293.svg', 'p-plus.svg': 'b78fae4f66b0771e.svg',
   'p-cmp.svg': '9c9d5f49a919ce6d.svg', 'p-ask.svg': '5da8423263879f4c.svg', 'p-share.svg': 'c49e0b43759da0e4.svg',
-  'p-del.svg': 'dddbf426e8821a06.svg', 'p-ret.svg': '9bbf13b1a60cc24e.svg', 'cancel.svg': 'ccaea27d639afaee.svg', 'lock.svg': 'da71362ec4de070e.svg', 'sel.svg': '994f3a916c8afb99.svg'
+  'p-del.svg': 'dddbf426e8821a06.svg', 'p-ret.svg': '9bbf13b1a60cc24e.svg', 'cancel.svg': 'ccaea27d639afaee.svg', 'lock.svg': 'da71362ec4de070e.svg', 'google.png': 'a596071c572ffce7.png', 'gmail.png': '772e61ef6fbeb3f6.png', 'auth-art.png': '8e4533b7e0cf1f00.png', 'auth-signup.png': '9e8712c00e572bee.png', 'sel.svg': '994f3a916c8afb99.svg'
 };
 (async () => {
   fs.mkdirSync('assets', { recursive: true });
