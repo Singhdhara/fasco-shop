@@ -2,14 +2,16 @@
   const KEY = 'fasco-cart', FREE = 150, WRAP = 10, money = n => '$' + n.toFixed(2);
   let st; try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
   st = st && st.items ? st : { items: [], wrap: false };
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
+  const subs = [];
+  const badge = () => { const n = st.items.reduce((a, i) => a + i.qty, 0); document.querySelectorAll('.tools').forEach(t => { let b = t.querySelector('.cb'); if (!b) { b = document.createElement('span'); b.className = 'cb'; t.appendChild(b); } b.textContent = n; b.hidden = !n; }); };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } badge(); subs.forEach(f => f(st)); };
   document.body.insertAdjacentHTML('beforeend', `<div class="mc-ov" id="mcOv"></div>
   <aside class="mc" id="mc" aria-hidden="true" aria-label="Shopping cart">
    <div class="mc-h"><h2>Shopping Cart</h2><button data-a="close" aria-label="Close cart"><img src="assets/cancel.svg" alt=""></button></div>
    <p class="mc-ship" id="mcShip"></p><div class="mc-items" id="mcItems"></div>
    <label class="mc-wrap"><input type="checkbox" id="mcWrap"><span>For <b>${money(WRAP)}</b> Please Wrap The Product</span></label>
    <div class="mc-sub"><span>Subtotal</span><span id="mcSub"></span></div>
-   <a class="btn" href="#" id="mcCo">Checkout</a><a class="mc-vc" data-a="close">View Cart</a></aside>`);
+   <a class="btn" href="checkout.html" id="mcCo">Checkout</a><a class="mc-vc" href="cart.html">View Cart</a></aside>`);
   const $ = s => document.querySelector(s), box = $('#mc'), ov = $('#mcOv');
   const render = () => {
     const sub = st.items.reduce((s, i) => s + i.price * i.qty, 0), left = FREE - sub;
@@ -31,9 +33,10 @@
   });
   $('#mcWrap').onchange = e => { st.wrap = e.target.checked; save(); render(); };
   ov.onclick = close; addEventListener('keydown', e => e.key === 'Escape' && close());
-  $('#mcCo').onclick = e => { e.preventDefault(); };
   document.querySelectorAll('[data-cart]').forEach(el => { el.style.cursor = 'pointer'; el.addEventListener('click', e => { e.preventDefault(); open(); }); });
+  badge();
   window.FascoCart = {
+    get: () => st, on: f => subs.push(f), save, FREE, WRAP,
     open, close, add(it) {
       const f = st.items.find(x => x.id === it.id && x.color === it.color && x.size === it.size);
       f ? f.qty += it.qty : st.items.push(it); save(); open();
