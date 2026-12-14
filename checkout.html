@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FASCO – Demo Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Poppins:wght@400;500&family=Volkhov&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="cartpage.css">
+<link rel="stylesheet" href="cart.css">
+</head>
+<body>
+<header class="wrap shophead">
+  <nav class="nav">
+    <a class="logo" href="index.html">FASCO</a>
+    <button class="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+    <div class="links"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="product.html">Products</a><a href="index.html#spot">Pages <img class="chev" src="assets/chevron.svg" alt=""></a></div>
+    <div class="tools"><img src="assets/s-search.svg" alt="Search"><img src="assets/s-user.svg" alt="Account"><img src="assets/s-heart.svg" alt="Wishlist"><img data-cart src="assets/s-bag.svg" alt="Cart"></div>
+  </nav>
+</header>
+
+<h1 class="ptitle cot">FASCO Demo Checkout</h1>
+<div class="co">
+  <form class="cf" id="cf" novalidate>
+    <div class="row2"><h2>Contact</h2><span class="acc">Have an account? <a href="#">Create Account</a></span></div>
+    <input class="fld" name="email" type="email" placeholder="Email Address" autocomplete="email" required>
+    <h2>Delivery</h2>
+    <select class="fld sel" name="country" required><option value="">Country / Region</option><option>India</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option></select>
+    <div class="g2"><input class="fld" name="first" placeholder="First Name" autocomplete="given-name" required><input class="fld" name="last" placeholder="Last Name" autocomplete="family-name" required></div>
+    <input class="fld" name="address" placeholder="Address" autocomplete="street-address" required>
+    <div class="g2"><input class="fld" name="city" placeholder="City" autocomplete="address-level2" required><input class="fld" name="zip" placeholder="Postal Code" autocomplete="postal-code" required></div>
+    <label class="ck"><input type="checkbox"><span>Save This Info For Future</span></label>
+    <h2>Payment</h2>
+    <div class="pt"><select class="fld sel" aria-label="Payment type"><option>Credit Card</option></select><span class="c cardlogo"><img data-c="100.92,-92.39,0,648.77" src="assets/pay.png" alt=""></span></div>
+    <div class="cc">
+      <div class="lk"><input class="fld sm" name="card" inputmode="numeric" placeholder="Card Number" autocomplete="cc-number" maxlength="19" required><img src="assets/lock.svg" alt=""></div>
+      <div class="g2"><input class="fld sm" name="exp" inputmode="numeric" placeholder="Expiration Date (MM/YY)" autocomplete="cc-exp" maxlength="5" required><input class="fld sm" name="cvc" inputmode="numeric" placeholder="Security Code" autocomplete="cc-csc" maxlength="4" required></div>
+      <input class="fld sm" name="holder" placeholder="Card Holder Name" autocomplete="cc-name" required>
+      <label class="ck"><input type="checkbox"><span>Save This Info For Future</span></label>
+    </div>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button class="btn wide" id="pay" type="submit">Pay Now</button>
+    <p class="demo">Demo checkout — nothing is sent or charged.</p>
+  </form>
+  <aside class="cr">
+    <div id="items"></div>
+    <div class="dc"><input id="code" placeholder="Discount code" aria-label="Discount code"><button class="btn" id="apply" type="button">Apply</button></div>
+    <p class="dmsg" id="dmsg"></p>
+    <div class="pr3" id="pr3"></div>
+  </aside>
+</div>
+
+<section class="sub-sec"><div class="wrap">
+  <div class="side-img l"><div class="c" style="transform:scaleX(-1)"><img data-c="106.21,-107.04,-6.21,223.46" src="assets/image2.png" alt=""></div></div>
+  <div class="mid"><h2>Subscribe To Our Newsletter</h2>
+    <p class="sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Scelerisque duis ultrices sollicitudin aliquam sem. Scelerisque duis ultrices sollicitudin</p>
+    <input type="email" placeholder="michael@ymail.com" aria-label="Email"><a class="btn" href="#">Subscribe Now</a></div>
+  <div class="side-img r"><div class="c"><img data-c="107.64,-133.49,-6.51,239.23" src="assets/image3.png" alt=""></div></div>
+</div></section>
+<footer><div class="wrap"><div class="frow"><a class="logo" href="index.html">FASCO</a><div class="flinks"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="product.html">Products</a><a href="#">Pages</a></div></div>
+<p>Copyright © 2022 FASCO . All Rights Reseved.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="cart.js"></script>
+<script src="checkout.js"></script>
+</body>
+</html>
