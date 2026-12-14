@@ -21,16 +21,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Download Figma images (first run only)
+      - name: Download Figma images
         run: |
-          if [ ! -f assets/lock.svg ]; then
-            node download-assets.js
-            git config user.name "github-actions"
-            git config user.email "actions@github.com"
-            git add assets
-            git commit -m "Add Figma images" || true
-            git push || true
-          fi
+          mkdir -p assets
+          node download-assets.js || echo "Some images could not be downloaded"
+          ls assets | wc -l
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A assets
+          git commit -m "Add Figma images" || true
+          git push || echo "Could not push images to the repo"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
