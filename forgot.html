@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FASCO – Forget Password</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Volkhov&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="auth">
+  <div class="art" role="img" aria-label="Fashion photo"></div>
+  <section class="pn">
+    <a class="logo" href="index.html">FASCO</a>
+    <form class="fm w" data-flow="forgot" novalidate>
+      <h1 style="--gap:198px">Forget Password</h1>
+      <div class="r2"><input class="fld" name="first" type="text" placeholder="First Name" autocomplete="given-name"><input class="fld" name="last" type="text" placeholder="Last Name" autocomplete="family-name"></div>
+      <div class="r2"><input class="fld" name="email" type="email" placeholder="Email Address" autocomplete="email"><input class="fld" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel"></div>
+      <button class="b" type="submit">Send Confirmation Code</button>
+      <p class="msg" id="msg" role="alert"></p>
+      <p class="alt">Already have an account? <a href="login.html">Login</a></p>
+    </form>
+    <a class="terms" href="#">FASCO Terms &amp; Conditions</a>
+  </section>
+</main>
+<script src="auth.js"></script>
+</body>
+</html>

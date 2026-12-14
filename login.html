@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FASCO – Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Volkhov&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="auth">
+  <div class="art" role="img" aria-label="Fashion photo"></div>
+  <section class="pn">
+    <a class="logo" href="index.html">FASCO</a>
+    <form class="fm" data-flow="login" novalidate>
+      <h1>Sign In To FASCO</h1>
+      <div class="soc"><button type="button" data-social="google"><img src="assets/google.png" alt="">Sign in with Google</button><button type="button" data-social="email"><img src="assets/gmail.png" alt="">Sign in with Email</button></div>
+      <div class="or"><i></i>OR<i></i></div>
+      <input class="fld" name="email" type="email" placeholder="Email" autocomplete="email">
+      <input class="fld" name="password" type="password" placeholder="Password" autocomplete="current-password">
+      <button class="b" type="submit">Sign In</button>
+      <a class="b o" href="signup.html">Register Now</a>
+      <a class="fp" href="forgot.html">Forget Password?</a>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
+    <a class="terms" href="#">FASCO Terms &amp; Conditions</a>
+  </section>
+</main>
+<script src="auth.js"></script>
+</body>
+</html>
