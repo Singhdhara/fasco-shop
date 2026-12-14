@@ -1,7 +1,11 @@
 // Run once from this folder:  node download-assets.js   (Node 18+)
 // The Figma asset links are temporary (refreshed Dec 10, 2026, valid about 7 days). Run this soon.
 const fs = require('fs'), path = require('path');
-const BASE = 'https://www.figma.com/api/mcp/asset/d67c001e-2491-4535-9038-d7566e8375d7/';
+const BASES = [
+  '9cb25dca-a54b-4cda-9136-af72b0aea73b', '783102fd-b14d-4ce3-820f-25c1c459a3d8', 'bf77bcac-e13d-499d-a5cd-d9f1d89878a4',
+  'd67c001e-2491-4535-9038-d7566e8375d7', '75e9bea1-d1d9-4777-9930-9bc37001779b', '98209035-c490-4850-98f2-47e9149c55b6',
+  '5075dc1b-41e2-4a7d-8e2e-e8b556f59fe5'
+].map(x => 'https://www.figma.com/api/mcp/asset/' + x + '/');
 const files = {
   'image2.png': '1e5d7bdcdf1c4e94.png', 'image3.png': 'a6027ece27fdd900.png', 'image.png': 'd628371cb339251f.png',
   'image1.png': 'aa9a4594ac74dbdf.png', 'image4.png': '256a16a76ee60c06.png', 'image5.png': '07f0f4bdd4cffaf3.png',
@@ -30,7 +34,7 @@ const files = {
   'p-heart.svg': 'ff103b0b292a2b23.svg', 'star.svg': '73afede82fb00152.svg', 'star0.svg': '51b233c3267b52a5.svg',
   'p-eye.svg': 'dc9787985fa5ac36.svg', 'p-minus.svg': '45781b0d2b390293.svg', 'p-plus.svg': 'b78fae4f66b0771e.svg',
   'p-cmp.svg': '9c9d5f49a919ce6d.svg', 'p-ask.svg': '5da8423263879f4c.svg', 'p-share.svg': 'c49e0b43759da0e4.svg',
-  'p-del.svg': 'dddbf426e8821a06.svg', 'p-ret.svg': '9bbf13b1a60cc24e.svg', 'cancel.svg': 'ccaea27d639afaee.svg'
+  'p-del.svg': 'dddbf426e8821a06.svg', 'p-ret.svg': '9bbf13b1a60cc24e.svg', 'cancel.svg': 'ccaea27d639afaee.svg', 'lock.svg': 'da71362ec4de070e.svg', 'sel.svg': '994f3a916c8afb99.svg'
 };
 (async () => {
   fs.mkdirSync('assets', { recursive: true });
@@ -38,8 +42,9 @@ const files = {
   for (const [name, remote] of Object.entries(files)) {
     if (fs.existsSync(path.join('assets', name))) { console.log('skip', name); continue; }
     try {
-      const res = await fetch(BASE + remote, { headers: { 'User-Agent': 'Mozilla/5.0' } });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      let res;
+      for (const b of BASES) { try { res = await fetch(b + remote, { headers: { 'User-Agent': 'Mozilla/5.0' } }); if (res.ok) break; } catch (e) { } }
+      if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 'network'));
       fs.writeFileSync(path.join('assets', name), Buffer.from(await res.arrayBuffer()));
       console.log('ok', name);
     } catch (e) { failed++; console.log('FAILED', name, e.message); }
