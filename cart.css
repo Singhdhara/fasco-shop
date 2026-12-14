@@ -18,3 +18,4 @@
 .mc-sub{display:flex;justify-content:space-between;font:400 22px Volkhov,serif;padding:24px 0 20px}
 .mc .btn{width:100%;height:66px;margin:0}.mc-vc{text-align:center;font:400 22px/32px Volkhov,serif;text-decoration:underline;margin:16px 0 22px;cursor:pointer}
 @media(max-width:640px){.mc{padding:0 20px}.mc-h h2{font-size:30px}.mc-ship{font-size:18px}.mc-img{width:110px;height:148px}.mc-it h3,.mc-it p{font-size:17px}.mc-q{height:44px}.mc-q button{width:42px;font-size:24px}.mc-q span{font-size:20px;width:40px}}
+.tools{position:relative}.cb{position:absolute;right:-12px;top:-9px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#f00;color:#fff;font:400 13px/20px Volkhov,serif;text-align:center}.cb[hidden]{display:none}
