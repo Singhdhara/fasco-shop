@@ -31,9 +31,13 @@ jobs:
           git add -A assets
           git commit -m "Add Figma images" || true
           git push || echo "Could not push images to the repo"
+      - name: Collect website files only
+        run: |
+          mkdir _site
+          rsync -a --exclude '_site' --exclude '.git' --exclude '.github' --exclude 'backend' --exclude 'node_modules' ./ _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
