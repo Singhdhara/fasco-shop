@@ -25,7 +25,7 @@ f.card.oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice
 f.exp.oninput = e => { let v = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.value = v.length > 2 ? v.slice(0, 2) + '/' + v.slice(2) : v; };
 f.cvc.oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); };
 const luhn = n => { let s = 0, alt = false; for (let i = n.length - 1; i >= 0; i--) { let d = +n[i]; if (alt) { d *= 2; if (d > 9) d -= 9; } s += d; alt = !alt; } return s % 10 === 0; };
-f.addEventListener('submit', e => {
+f.addEventListener('submit', async e => {
   e.preventDefault(); const bad = [], v = n => f[n].value.trim();
   ['email', 'country', 'first', 'last', 'address', 'city', 'zip', 'card', 'exp', 'cvc', 'holder'].forEach(n => f[n].classList.remove('bad'));
   if (!/^\S+@\S+\.\S+$/.test(v('email'))) bad.push('email');
@@ -36,9 +36,15 @@ f.addEventListener('submit', e => {
   if (!/^\d{3,4}$/.test(v('cvc'))) bad.push('cvc');
   const err = $('#err'); err.hidden = !bad.length;
   if (bad.length) { bad.forEach(n => f[n].classList.add('bad')); err.textContent = 'Please check the highlighted fields.'; f[bad[0]].focus(); return; }
-  const total = calc().total, no = 'FA' + Math.random().toString(36).slice(2, 8).toUpperCase();
-  const st = C.get(); st.items = []; st.wrap = false; C.save();
-  f.innerHTML = `<div class="thanks"><h2>Thank you!</h2><p>Order <b>${no}</b> is confirmed (demo). Total ${money(total)}.</p><a class="btn" href="shop.html">Continue Shopping</a></div>`;
+  const { st } = calc(), btn = $('#pay'); btn.disabled = true;
+  // Card details stay in this browser and are never sent. The server re-prices the order itself.
+  const res = await FascoAPI.post('/orders', { email: v('email'), wrap: st.wrap, code: disc ? $('#code').value.trim() : '',
+    ship: { country: v('country'), first: v('first'), last: v('last'), address: v('address'), city: v('city'), zip: v('zip') },
+    items: st.items.map(i => ({ id: i.id, qty: i.qty, color: i.color, size: i.size })) });
+  btn.disabled = false;
+  if (!res.ok) { err.hidden = false; err.textContent = res.error; return; }
+  st.items = []; st.wrap = false; C.save();
+  f.innerHTML = `<div class="thanks"><h2>Thank you!</h2><p>Order <b>${res.order.code}</b> received. Total ${money(res.order.total)}.</p><a class="btn" href="shop.html">Continue Shopping</a></div>`;
   scrollTo({ top: 0, behavior: 'smooth' });
 });
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.from('.cot, .cf > *, .cr > *', { y: 20, opacity: 0, stagger: .04, duration: .5, ease: 'power3.out' });
