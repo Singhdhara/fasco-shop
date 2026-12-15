@@ -4,7 +4,7 @@ const FascoAPI = {
     try {
       const r = await fetch(this.base + '/api' + path, { method, credentials: 'include', headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined });
       let d = {}; try { d = await r.json(); } catch (e) { }
-      return r.ok ? { ok: true, ...d } : { ok: false, status: r.status, error: d.error || (r.status === 404 ? 'The backend is not reachable from this address.' : 'Request failed (' + r.status + ').') };
+      return r.ok ? { ok: true, ...d } : { ok: false, status: r.status, error: d.error || ([404, 405, 501].includes(r.status) ? 'The backend is not connected to this website address yet, so sign in and orders are not available here.' : 'Request failed (' + r.status + ').') };
     } catch (e) { return { ok: false, error: 'Cannot reach the server. Check that the backend is running.' }; }
   },
   get(p) { return this.call('GET', p); },
